@@ -9,6 +9,7 @@ variable "deployment" {
     template_annotations      = optional(map(string), {})
     labels                    = optional(map(string), {})
     replicas                  = optional(number, 1)
+    autoscaled                = optional(bool, false)
     progress_deadline_seconds = optional(number, 600)
     enable_service_links      = optional(bool, true)
     affinity = optional(list(
