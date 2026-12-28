@@ -26,7 +26,8 @@ resource "kubernetes_deployment_v1" "main" {
 
   spec {
     progress_deadline_seconds = var.deployment.progress_deadline_seconds
-    replicas                  = var.deployment.replicas
+    # null keeps the live count, owned by the autoscaler; on creation the API sets 1
+    replicas = var.deployment.autoscaled || var.deployment.create_hpa ? null : var.deployment.replicas
     strategy {
       type = var.strategy_type
 
